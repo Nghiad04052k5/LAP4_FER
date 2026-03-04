@@ -1,16 +1,8 @@
+"use client";
 import React from "react";
 import { useCart } from "../context/CarContext";
 
-// Kiểu dữ liệu cho item trong giỏ
-type CartItemProps = {
-  id: string | number;
-  name: string;
-  price: number;
-  quantity: number;
-  image?: string;
-};
-
-const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, image }) => {
+const CartItem = ({ id, name, price, quantity, image }) => {
   const { updateQuantity, removeItem } = useCart();
 
   const handleIncrease = () => {
@@ -29,7 +21,8 @@ const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, image })
 
   return (
     <div className="flex items-center justify-between border-b py-3">
-      {/* Image (nếu có) */}
+      
+      {/* Image */}
       {image && (
         <img
           src={image}
@@ -41,7 +34,9 @@ const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, image })
       {/* Name + Price */}
       <div className="flex-1">
         <p className="font-semibold">{name}</p>
-        <p className="text-sm text-gray-600">{price.toLocaleString()} VND</p>
+        <p className="text-sm text-gray-600">
+          {price.toLocaleString()} VND
+        </p>
       </div>
 
       {/* Quantity controls */}
@@ -52,7 +47,9 @@ const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, image })
         >
           −
         </button>
+
         <span>{quantity}</span>
+
         <button
           onClick={handleIncrease}
           className="px-2 py-1 bg-gray-200 rounded"

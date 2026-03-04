@@ -1,30 +1,29 @@
-"use client"
-type ProductCardProps = {
-  id: string | number
-  name: string
-  image: string
-  description: string
-  price: number
-  showCartActions?: boolean 
-}
+"use client";
 
-import React, { useState } from "react"
-import { useCart } from "../context/CarContext"
+import { useState } from "react";
+import { useCart } from "../context/CarContext";
 
-const ProductCard: React.FC<ProductCardProps> = ({
+export default function ProductCard({
   id,
   name,
   image,
   description,
   price,
-  showCartActions = false, // mặc định false → dùng cho lap2
-}) => {
-  const { addToCart } = useCart()
-  const [quantity, setQuantity] = useState<number>(1)
+  showCartActions = false,
+}) {
+  const { addToCart } = useCart();
+  const [quantity, setQuantity] = useState(1);
 
   const handleAddToCart = () => {
-  addToCart({ id, name, image, price, quantity });
-};
+    // ✅ Truyền quantity đúng cách
+    addToCart(
+      { id, name, image, price },
+      quantity
+    );
+
+    // (tuỳ chọn) reset về 1 sau khi thêm
+    setQuantity(1);
+  };
 
   return (
     <div className="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition">
@@ -42,14 +41,20 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
       {showCartActions && (
         <div className="mt-4 flex flex-col items-center space-y-3">
+          
+          {/* Quantity */}
           <div className="flex items-center space-x-2">
             <button
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              onClick={() =>
+                setQuantity((q) => Math.max(1, q - 1))
+              }
               className="px-3 py-2 bg-gray-200 rounded"
             >
               -
             </button>
+
             <span>{quantity}</span>
+
             <button
               onClick={() => setQuantity((q) => q + 1)}
               className="px-3 py-2 bg-gray-200 rounded"
@@ -58,6 +63,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
             </button>
           </div>
 
+          {/* Add to cart */}
           <button
             onClick={handleAddToCart}
             className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition"
@@ -67,7 +73,5 @@ const ProductCard: React.FC<ProductCardProps> = ({
         </div>
       )}
     </div>
-  )
+  );
 }
-
-export default ProductCard;
